@@ -100,6 +100,25 @@
             transform: scale(1.05);
         }
 
+        .stats-gradient-overlay {
+            background: linear-gradient(to top, rgba(0, 0, 0, 0.98) 0%, rgba(0, 0, 0, 0.85) 60%, rgba(0, 0, 0, 0.4) 85%, transparent 100%);
+            pointer-events: none; /* Let clicks pass through if needed, though not strictly necessary here */
+        }
+        
+        .stats-gradient-overlay > * {
+            pointer-events: auto;
+        }
+
+        .stats-text-shadow {
+            text-shadow: 0 2px 8px rgba(0,0,0,1), 0 0 15px rgba(0,0,0,0.9);
+        }
+        
+        @media (min-width: 992px) {
+            .change-detection-row .geo-card h3 {
+                min-height: 4.5rem; /* Forces 2-line height alignment for subtext */
+            }
+        }
+
         .res-comparison-card {
             background: var(--bg-secondary);
             border-radius: 20px;
@@ -187,7 +206,7 @@
             left: 0;
             width: 100%;
             padding: 25px;
-            background: linear-gradient(0deg, rgba(6, 20, 31, 0.95) 0%, transparent 100%);
+            background: linear-gradient(0deg, rgba(6, 20, 31, 1) 0%, rgba(6, 20, 31, 0.8) 50%, rgba(6, 20, 31, 0.3) 85%, transparent 100%);
             transform: translateY(10px);
             opacity: 0;
             transition: all 0.4s ease;
@@ -199,10 +218,15 @@
         }
 
         body.light-mode .repository-meta {
-            background: linear-gradient(0deg, rgba(255, 255, 255, 0.95) 0%, transparent 100%);
+            background: linear-gradient(0deg, rgba(255, 255, 255, 1) 0%, rgba(255, 255, 255, 0.9) 55%, rgba(255, 255, 255, 0.4) 85%, transparent 100%);
         }
         body.light-mode .repository-meta .text-white {
-            color: #1e293b !important;
+            color: #0f172a !important;
+            text-shadow: 0 1px 2px rgba(255, 255, 255, 0.8);
+        }
+        body.light-mode .repository-meta .text-muted {
+            color: #334155 !important;
+            font-weight: 500;
         }
 
         /* Badge Visibility Fixes */
@@ -248,10 +272,14 @@
             border: 1px solid rgba(202, 138, 4, 0.45) !important;
         }
 
-        /* Force hero-right overlay text to stay white in light mode */
+        /* Force hero-right overlay text to stay bright in light mode */
         body.light-mode .analytics-floating-pane .text-white,
         body.light-mode .hero-right .text-white {
             color: #ffffff !important;
+        }
+        body.light-mode .analytics-floating-pane .text-info,
+        body.light-mode .hero-right .text-info {
+            color: #22d3ee !important;
         }
         body.light-mode .analytics-floating-pane .text-muted {
             color: rgba(255, 255, 255, 0.82) !important;
@@ -281,7 +309,7 @@
                     <li class="nav-item"><a class="nav-link active" href="home-2.html">Home 2</a></li>
                     <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
                     <li class="nav-item"><a class="nav-link" href="services.html">Services</a></li>
-                    <li class="nav-item"><a class="nav-link" href="portfolio.html">Portfolio</a></li>
+                    <li class="nav-item"><a class="nav-link" href="portfolio.html">Projects</a></li>
                     <li class="nav-item"><a class="nav-link" href="pricing.html">Pricing</a></li>
                     <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
                 </ul>
@@ -331,19 +359,19 @@
                             <button class="btn btn-sm btn-geo w-100">ANALYZE LATEST SCAN</button>
                         </div>
                     </div>
-                    <div class="position-absolute bottom-0 start-0 p-5 w-100 bg-gradient-to-t from-primary to-transparent">
+                    <div class="position-absolute bottom-0 start-0 p-5 w-100 stats-gradient-overlay">
                         <div class="row g-4">
                             <div class="col-4">
-                                <div class="h3 fw-bold text-white mb-0">99.8%</div>
-                                <div class="smaller text-info">ACCURACY</div>
+                                <div class="h3 fw-bold text-white mb-0 stats-text-shadow">99.8%</div>
+                                <div class="smaller text-info stats-text-shadow">ACCURACY</div>
                             </div>
                             <div class="col-4">
-                                <div class="h3 fw-bold text-white mb-0">15 min</div>
-                                <div class="smaller text-info">LATENCY</div>
+                                <div class="h3 fw-bold text-white mb-0 stats-text-shadow">15 min</div>
+                                <div class="smaller text-info stats-text-shadow">LATENCY</div>
                             </div>
                             <div class="col-4">
-                                <div class="h3 fw-bold text-white mb-0">24/7</div>
-                                <div class="smaller text-info">MONITORING</div>
+                                <div class="h3 fw-bold text-white mb-0 stats-text-shadow">24/7</div>
+                                <div class="smaller text-info stats-text-shadow">MONITORING</div>
                             </div>
                         </div>
                     </div>
@@ -361,7 +389,7 @@
                     <p class="text-muted">Observe the evolution of any terrain with pixel-perfect precision.</p>
                 </div>
             </div>
-            <div class="row g-4">
+            <div class="row g-4 change-detection-row">
                 <div class="col-lg-4">
                     <div class="geo-card h-100 border-info border-opacity-20">
                         <div class="display-6 text-info mb-4">01</div>
@@ -679,7 +707,7 @@
                     <h5 class="mb-4">Quick Links</h5>
                     <ul class="list-unstyled">
                         <li class="mb-2"><a href="about.html" class="text-muted text-decoration-none">About Us</a></li>
-                        <li class="mb-2"><a href="portfolio.html" class="text-muted text-decoration-none">Case Studies</a></li>
+                        <li class="mb-2"><a href="portfolio.html" class="text-muted text-decoration-none">Projects</a></li>
                         <li class="mb-2"><a href="pricing.html" class="text-muted text-decoration-none">Pricing</a></li>
                         <li class="nav-item"><a href="contact.html" class="text-muted text-decoration-none">Contact</a></li>
                     </ul>
